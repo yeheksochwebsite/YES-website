@@ -116,7 +116,8 @@
     var map = {};
     rows.forEach(function (r) {
       var key = (r[3] || "").trim(), val = (r[2] || "").trim();
-      if (/^[a-z0-9_]+$/.test(key) && val) map[key] = val;
+      // Skip rows still showing a [placeholder]: the page keeps its own text for those.
+      if (/^[a-z0-9_]+$/.test(key) && val && !/\[[^\]]*\]/.test(val)) map[key] = val;
     });
     return map;
   }
@@ -124,18 +125,6 @@
   /* ---------- put the Sheet's text on the page ---------- */
   function apply(d) {
     var v = function (k) { return d[k]; };
-
-    // Top strip
-    var top = $$(".topbar-row p");
-    if (top[0]) {
-      var spans = $$(".ph, span", top[0]);
-      if (v("top_darpan")) fill(spans[0], v("top_darpan"));
-      if (v("top_12a80g")) fill(spans[1], v("top_12a80g"));
-    }
-    if (top[1] && (v("contact_email") || v("contact_area"))) {
-      top[1].textContent = "";
-      addText(top[1], (v("contact_email") || "") + (v("contact_email") && v("contact_area") ? " · " : "") + (v("contact_area") || ""));
-    }
 
     // Hero
     if (v("hero_tag")) fill($(".eyebrow-pill > span:last-child"), v("hero_tag"));
@@ -259,26 +248,37 @@
     // Call to action
     if (v("cta_heading")) fill($("#cta-title"), v("cta_heading"));
     if (v("cta_text")) fill($(".cta-sub"), v("cta_text"));
-    if (v("contact_email")) fill($(".cta-mail span"), v("contact_email"));
 
-    // Footer
-    if (v("footer_address")) fill($(".footer-brand p"), v("footer_address"));
-    var fb = $$(".footer-bottom p span");
-    if (v("footer_registration")) fill(fb[0], v("footer_registration"));
-    if (v("top_darpan")) fill(fb[1], v("top_darpan"));
-    var social = $$('nav[aria-label="Connect"] a');
-    setLink(social[0], v("social_instagram"));
-    setLink(social[1], v("social_linkedin"));
-    setLink(social[2], v("social_youtube"));
+    // Footer, contact details and anything else marked data-key / data-key-href in the page
+    $$("[data-key]").forEach(function (el) {
+      var val = d[el.getAttribute("data-key")];
+      if (!val) return;
+      if (el.hasAttribute("data-tel")) el.href = "tel:" + val.replace(/[^\d+]/g, "");
+      if (el.hasAttribute("data-mail")) el.href = "mailto:" + val;
+      fill(el, val);
+    });
+    $$("[data-key-href]").forEach(function (el) { setLink(el, d[el.getAttribute("data-key-href")]); });
+    // Drop-down choices (e.g. partnership types in the form), comma-separated in the Sheet
+    $$("select[data-key-options]").forEach(function (sel) {
+      var val = d[sel.getAttribute("data-key-options")];
+      if (!val) return;
+      sel.textContent = "";
+      list(val).forEach(function (o) { var opt = document.createElement("option"); opt.textContent = o; sel.appendChild(opt); });
+    });
   }
 
-  fetch(SHEET_URL)
+  // Other scripts on the page (the partner form) read the Sheet's values from here.
+  window.YES_SHEET = {};
+  window.YES_SHEET_READY = fetch(SHEET_URL)
     .then(function (r) { if (!r.ok) throw new Error("Sheet returned " + r.status); return r.text(); })
     .then(function (csv) {
       var data = toMap(parseCSV(csv));
+      window.YES_SHEET = data;
       if (Object.keys(data).length) apply(data);
+      return data;
     })
     .catch(function (err) {
       console.warn("[YES] Could not load text from the Google Sheet; showing built-in text.", err);
+      return {};
     });
 })();
