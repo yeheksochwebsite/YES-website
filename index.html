@@ -373,13 +373,33 @@ main{overflow-x:hidden;overflow-x:clip}
   display:grid;place-items:center;min-height:94px;padding:16px;text-align:center;
   background:var(--card);border:1.5px dashed color-mix(in srgb,var(--ink) 38%,transparent);border-radius:22px 30px 18px 28px / 26px 18px 30px 20px;
   font:700 1rem/1.25 var(--body);color:var(--ink);
-  transition:background-color .2s ease,color .2s ease,rotate .2s ease,border-color .2s ease;
+  transition:background-color .2s ease,color .2s ease,rotate .2s ease,translate .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
 .partner-wall li:hover{rotate:-2deg;border-style:solid;border-color:var(--ink)}
 .partner-wall li:nth-child(4n+1):hover{background:var(--sky)}
 .partner-wall li:nth-child(4n+2):hover{background:var(--marigold)}
 .partner-wall li:nth-child(4n+3):hover{background:var(--vermilion-ink);color:var(--card)}
 .partner-wall li:nth-child(4n+4):hover{background:var(--hunter);color:var(--paper)}
+.logo-wall{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}
+.logo-wall li{min-height:112px;padding:14px 16px;background:#FFFFFF;border-style:solid;border-color:color-mix(in srgb,var(--ink) 14%,transparent)}
+.logo-wall li img{display:block;width:auto;height:auto;max-width:100%;max-height:72px;object-fit:contain}
+.logo-wall li:nth-child(n):hover{background:#FFFFFF;rotate:-1.5deg;translate:0 -3px;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.logo-marquee{display:grid;gap:14px;margin-inline:calc(-1 * max(20px, env(safe-area-inset-left,0px)));-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.lm-row{overflow:hidden;padding-block:6px}
+.lm-track{display:flex;width:max-content;animation:lm 70s linear infinite}
+.lm-rev .lm-track{animation-direction:reverse;animation-duration:64s}
+.logo-marquee:hover .lm-track,.logo-marquee:focus-within .lm-track{animation-play-state:paused}
+.lm-set{list-style:none;margin:0;padding:0 14px 0 0;display:flex;gap:14px}
+.lm-set li{flex:none;display:grid;place-items:center;width:172px;height:104px;padding:12px 16px;background:#FFFFFF;border:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:22px 30px 18px 28px / 26px 18px 30px 20px;transition:translate .2s ease,box-shadow .2s ease,border-color .2s ease}
+.lm-set li:hover{translate:0 -3px;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.lm-set li img{display:block;width:auto;height:auto;max-width:100%;max-height:72px;object-fit:contain}
+@keyframes lm{to{transform:translateX(-50%)}}
+@media (max-width:640px){.lm-set li{width:132px;height:84px;padding:10px}.lm-set li img{max-height:54px}.lm-track{animation-duration:55s}}
+@media (prefers-reduced-motion:reduce){.lm-row{overflow-x:auto}.lm-set[aria-hidden="true"]{display:none}}
+.member-logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.member-logos li{display:grid;place-items:center;height:64px;padding:8px 14px;background:#FFFFFF;border:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:14px}
+.member-logos li img{display:block;width:auto;height:auto;max-height:46px;max-width:140px;object-fit:contain}
+.member-logos .member-text{padding:0 16px;font-weight:700;font-size:.9375rem;border-color:var(--ink)}
 .member-of{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px}
 .member-of .eyebrow{color:var(--ink-soft)}
 .pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -546,6 +566,9 @@ main{overflow-x:hidden;overflow-x:clip}
   .stat + .stat{border-left:0;border-top:2px dashed color-mix(in srgb,var(--ink) 32%,transparent)}
   .partner-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .partner-wall li{min-height:76px;font-size:.9375rem}
+  .partner-wall.logo-wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .logo-wall li{min-height:84px;padding:10px}
+  .logo-wall li img{max-height:54px}
   .flag{left:4px}
   .pillar{padding:84px 22px 24px}
   .pillar-icon{left:22px;top:20px}
@@ -865,30 +888,95 @@ main{overflow-x:hidden;overflow-x:clip}
         </div>
         <p class="section-note">UN agencies, foundations, universities and youth networks.</p>
       </div>
-      <ul class="partner-wall">
-        <li>UNICEF</li>
-        <li>UNFPA</li>
-        <li>Azim Premji Foundation</li>
-        <li>Commutiny</li>
-        <li>Pravah</li>
-        <li>TISS</li>
-        <li>Girls Not Brides</li>
-        <li>University of Lucknow</li>
-        <li>Symbiosis</li>
-        <li>UPES</li>
-        <li>NSS</li>
-        <li>U.P. Collective</li>
-      </ul>
-      <div class="member-of">
-        <p class="eyebrow">Member of</p>
-        <ul class="pills">
-          <li>U.P. Collective</li>
-          <li>Badlav</li>
-          <li>Awadh People’s Forum</li>
-          <li>PACE</li>
-          <li>Swatantra Talim</li>
-          <li>Bewajah</li>
-        </ul>
+      <div class="logo-marquee" data-logos aria-label="Our partners">
+      <div class="lm-row">
+        <div class="lm-track">
+          <ul class="lm-set">
+          <li><img src="img/partners/unicef.webp" alt="UNICEF" width="360" height="100" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/unfpa.webp" alt="UNFPA" width="360" height="169" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/azim-premji-foundation.webp" alt="Azim Premji Foundation" width="360" height="164" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/girls-not-brides.webp" alt="Girls Not Brides" width="360" height="151" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/actionaid.webp" alt="ActionAid" width="325" height="53" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/pravah.webp" alt="Pravah" width="263" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/commutiny-the-youth-collective.webp" alt="Commutiny – The Youth Collective" width="360" height="132" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/tata-institute-of-social-sciences.webp" alt="Tata Institute of Social Sciences" width="164" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/cms.webp" alt="CMS" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/phia-foundation.webp" alt="Phia Foundation" width="200" height="105" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/nacg-india-saievac.webp" alt="NACG India – SAIEVAC" width="132" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/uttar-pradesh-police-mahila-samman-prakoshth.webp" alt="Uttar Pradesh Police Mahila Samman Prakoshth" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/national-service-scheme.webp" alt="National Service Scheme" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/badlav-social-inclusion.webp" alt="Badlav – Social Inclusion" width="330" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/awadh-peoples-forum.webp" alt="Awadh People’s Forum" width="291" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/participatory-action-community-empowerment.webp" alt="PACE – Participatory Action Community Empowerment" width="178" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/swatantra-talim.webp" alt="Swatantra Talim" width="261" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/bewajah.webp" alt="Bewajah" width="360" height="154" loading="lazy" decoding="async"></li>
+          </ul>
+          <ul class="lm-set" aria-hidden="true">
+          <li><img src="img/partners/unicef.webp" alt="" width="360" height="100" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/unfpa.webp" alt="" width="360" height="169" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/azim-premji-foundation.webp" alt="" width="360" height="164" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/girls-not-brides.webp" alt="" width="360" height="151" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/actionaid.webp" alt="" width="325" height="53" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/pravah.webp" alt="" width="263" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/commutiny-the-youth-collective.webp" alt="" width="360" height="132" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/tata-institute-of-social-sciences.webp" alt="" width="164" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/cms.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/phia-foundation.webp" alt="" width="200" height="105" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/nacg-india-saievac.webp" alt="" width="132" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/uttar-pradesh-police-mahila-samman-prakoshth.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/national-service-scheme.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/badlav-social-inclusion.webp" alt="" width="330" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/awadh-peoples-forum.webp" alt="" width="291" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/participatory-action-community-empowerment.webp" alt="" width="178" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/swatantra-talim.webp" alt="" width="261" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/bewajah.webp" alt="" width="360" height="154" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="lm-row lm-rev">
+        <div class="lm-track">
+          <ul class="lm-set">
+          <li><img src="img/partners/university-of-lucknow.webp" alt="University of Lucknow" width="203" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/national-law-school-of-india-university.webp" alt="National Law School of India University" width="153" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/jindal-global-law-school.webp" alt="Jindal Global Law School" width="209" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/symbiosis-law-school-nagpur.webp" alt="Symbiosis Law School, Nagpur" width="289" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/christ-university.webp" alt="Christ University" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/upes.webp" alt="UPES" width="360" height="122" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/alliance-university.webp" alt="Alliance University" width="360" height="129" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/integral-university.webp" alt="Integral University" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/bbd-university.webp" alt="BBD University" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/shri-ramswaroop-memorial-university.webp" alt="Shri Ramswaroop Memorial University" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/mahatma-gandhi-kashi-vidyapith.webp" alt="Mahatma Gandhi Kashi Vidyapith" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/vartaleap.webp" alt="VartaLeap" width="252" height="130" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/sadras-foundation.webp" alt="Saaras Foundation" width="116" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/score.webp" alt="SCORE" width="189" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/grameen-vikas-sansthan.webp" alt="Grameen Vikas Sansthan" width="200" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/gramya-sansthan-varanasi.webp" alt="Gramya Sansthan, Varanasi" width="237" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/vanangana.webp" alt="Vanangana" width="193" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/azad-shiksha-kendra-trust.webp" alt="Azad Shiksha Kendra Trust" width="190" height="180" loading="lazy" decoding="async"></li>
+          </ul>
+          <ul class="lm-set" aria-hidden="true">
+          <li><img src="img/partners/university-of-lucknow.webp" alt="" width="203" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/national-law-school-of-india-university.webp" alt="" width="153" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/jindal-global-law-school.webp" alt="" width="209" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/symbiosis-law-school-nagpur.webp" alt="" width="289" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/christ-university.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/upes.webp" alt="" width="360" height="122" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/alliance-university.webp" alt="" width="360" height="129" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/integral-university.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/bbd-university.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/shri-ramswaroop-memorial-university.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/mahatma-gandhi-kashi-vidyapith.webp" alt="" width="180" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/vartaleap.webp" alt="" width="252" height="130" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/sadras-foundation.webp" alt="" width="116" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/score.webp" alt="" width="189" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/grameen-vikas-sansthan.webp" alt="" width="200" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/gramya-sansthan-varanasi.webp" alt="" width="237" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/vanangana.webp" alt="" width="193" height="180" loading="lazy" decoding="async"></li>
+          <li><img src="img/partners/azad-shiksha-kendra-trust.webp" alt="" width="190" height="180" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
       </div>
     </div>
   </section>

@@ -229,7 +229,7 @@
     if (v("partners_note")) fill($("#partners .section-note"), v("partners_note"));
     [["partners_list", ".partner-wall"], ["member_of_list", ".member-of .pills"]].forEach(function (pair) {
       var ul = $(pair[1]);
-      if (!ul || !v(pair[0])) return;
+      if (!ul || !v(pair[0]) || ul.hasAttribute("data-logos")) return; // logo walls are updated with images in the code, not from the Sheet
       ul.textContent = "";
       list(v(pair[0])).forEach(function (name) { var li = document.createElement("li"); li.textContent = name; ul.appendChild(li); });
     });
