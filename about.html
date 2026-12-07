@@ -34,11 +34,11 @@
     <a class="brand" href="index.html" aria-label="Yeh Ek Soch Foundation, home page"><img src="img/logo.webp" alt="" width="646" height="383"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li><a href="work.html">Our work</a></li>
-        <li><a href="team.html">Team</a></li>
+        <li class="has-sub"><button class="sub-btn" type="button" aria-expanded="false" aria-current="page">About<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sub"><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="about.html#interns">Interns &amp; fellows</a></li><li><a href="media.html">In the news</a></li></ul></li>
+        <li class="has-sub"><button class="sub-btn" type="button" aria-expanded="false">Our work<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sub"><li><a href="work.html#programmes">All programmes</a></li><li><a href="work.html#campaigns">Campaigns</a></li><li><a href="index.html#work">Areas of focus</a></li></ul></li>
+        <li><a href="index.html#impact">Impact</a></li>
         <li><a href="stories.html">Stories</a></li>
-        <li><a href="media.html">In the news</a></li>
+        <li><a href="index.html#reports">Reports</a></li>
       </ul>
       <div class="nav-cta">
         <a class="link-donate" href="index.html#partner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"></path></svg>Donate</a>
@@ -90,7 +90,7 @@
   </section>
 
   <!-- Approach: 4 pillars -->
-  <section class="section band-hunter" aria-labelledby="ap-title">
+  <section class="section band-hunter" id="approach" aria-labelledby="ap-title">
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Our approach</p>
@@ -227,6 +227,7 @@
   <p class="wordmark" aria-hidden="true">Yeh Ek Soch</p>
   <div class="wrap footer-bottom">
     <p>© Yeh Ek Soch Foundation · Lucknow, Uttar Pradesh</p>
+    <a href="#" data-admin-link hidden>Admin login</a>
     <a href="#main">Back to top ↑</a>
   </div>
 </footer>
@@ -290,5 +291,6 @@
 </script>
 <script src="content.js" defer></script>
 <script src="form.js" defer></script>
+<script src="nav.js" defer></script>
 </body>
 </html>

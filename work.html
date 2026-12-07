@@ -34,11 +34,11 @@
     <a class="brand" href="index.html" aria-label="Yeh Ek Soch Foundation, home page"><img src="img/logo.webp" alt="" width="646" height="383"></a>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="about.html">About</a></li>
-        <li><a href="work.html" aria-current="page">Our work</a></li>
-        <li><a href="team.html">Team</a></li>
+        <li class="has-sub"><button class="sub-btn" type="button" aria-expanded="false">About<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sub"><li><a href="about.html">About us</a></li><li><a href="team.html">Our team</a></li><li><a href="about.html#interns">Interns &amp; fellows</a></li><li><a href="media.html">In the news</a></li></ul></li>
+        <li class="has-sub"><button class="sub-btn" type="button" aria-expanded="false" aria-current="page">Our work<svg aria-hidden="true" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul class="sub"><li><a href="work.html#programmes">All programmes</a></li><li><a href="work.html#campaigns">Campaigns</a></li><li><a href="index.html#work">Areas of focus</a></li></ul></li>
+        <li><a href="index.html#impact">Impact</a></li>
         <li><a href="stories.html">Stories</a></li>
-        <li><a href="media.html">In the news</a></li>
+        <li><a href="index.html#reports">Reports</a></li>
       </ul>
       <div class="nav-cta">
         <a class="link-donate" href="index.html#partner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"></path></svg>Donate</a>
@@ -75,13 +75,13 @@
     <div class="wrap">
       <div class="section-head split"><div class="titles"><p class="eyebrow">Programmes</p><h2 id="prog-title" class="h2">Seven programmes, <em>one idea</em></h2></div><p class="section-note">Each one builds thinking, understanding, dialogue and inclusion.</p></div>
       <ul class="progs">
-        <li class="prog" id="safal"><span class="prog-photo"><img src="img/learning-cards.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Disability inclusion</span><h3>SAFAL</h3><p class="prog-sub">Strengthening and facilitating activities of daily living</p><p>Support for children with multiple and severe disabilities, building daily-living skills and a safe, enabling space to learn. Run with UNICEF and the education department in Devipatan division.</p></div></li>
-        <li class="prog" id="pahal"><span class="prog-photo"><img src="img/pahal.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Constitutional values</span><h3>PAHAL</h3><p class="prog-sub">Peace and Harmony Through Attribution Leadership</p><p>Young people from different backgrounds come together for dialogue and action on unity, peace and the 9 values of the Constitution’s Preamble.</p></div></li>
-        <li class="prog" id="smile"><span class="prog-photo"><img src="img/youth-session.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Youth leadership</span><h3>SMILE</h3><p class="prog-sub">Student’s Mobilization Initiative for Learning through Exposure</p><p>A learning and leadership journey for young people aged 18–29, with hands-on exposure to development issues.</p></div></li>
-        <li class="prog" id="changelooms"><span class="prog-photo"><img src="img/circle-session.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Fellowship</span><h3>Changelooms Fellowship</h3><p class="prog-sub">A 12–18 month fellowship</p><p>Learning and leadership for young change-makers and early-stage social entrepreneurs, including ventures tackling the climate crisis.</p></div></li>
-        <li class="prog" id="mlmf"><span class="prog-photo"><img src="img/girls-line.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Gender equality</span><h3>My Life Mere Faisle (MLMF)</h3><p class="prog-sub">Ending early and child marriage</p><p>A psycho-social approach to early and child marriage, led by Pravah since 2015 with 5 organisations in 5 states. YES runs it in Uttar Pradesh.</p></div></li>
-        <li class="prog" id="jagrik"><span class="prog-photo"><img src="img/street-theatre.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Active citizenship</span><h3>Be a Jagrik</h3><p class="prog-sub">Active citizenship for young people</p><p>Builds youth leadership and a network of allies, helping young people see how their own wellbeing connects to their community.</p></div></li>
-        <li class="prog" id="self-esteem"><span class="prog-photo"><img src="img/schoolgirls.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-tag">Life skills</span><h3>Self Esteem</h3><p class="prog-sub">Life skills across Uttar Pradesh</p><p>Strengthens self-esteem and life-skills education across 75 districts of Uttar Pradesh.</p></div></li>
+        <li class="prog" id="safal" data-focus="Inclusive education &amp; child rights"><span class="prog-photo"><img src="img/learning-cards.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Inclusive education &amp; child rights</span><span class="prog-tag">Disability inclusion</span><h3>SAFAL</h3><p class="prog-sub">Strengthening and facilitating activities of daily living</p><p>Support for children with multiple and severe disabilities, building daily-living skills and a safe, enabling space to learn. Run with UNICEF and the education department in Devipatan division.</p></div></li>
+        <li class="prog" id="pahal" data-focus="Peace &amp; community harmony"><span class="prog-photo"><img src="img/pahal.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Peace &amp; community harmony</span><span class="prog-tag">Constitutional values</span><h3>PAHAL</h3><p class="prog-sub">Peace and Harmony Through Attribution Leadership</p><p>Young people from different backgrounds come together for dialogue and action on unity, peace and the 9 values of the Constitution’s Preamble.</p></div></li>
+        <li class="prog" id="smile" data-focus="Adolescent &amp; youth leadership"><span class="prog-photo"><img src="img/youth-session.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Adolescent &amp; youth leadership</span><span class="prog-tag">Youth leadership</span><h3>SMILE</h3><p class="prog-sub">Student’s Mobilization Initiative for Learning through Exposure</p><p>A learning and leadership journey for young people aged 18–29, with hands-on exposure to development issues.</p></div></li>
+        <li class="prog" id="changelooms" data-focus="Adolescent &amp; youth leadership"><span class="prog-photo"><img src="img/circle-session.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Adolescent &amp; youth leadership</span><span class="prog-tag">Fellowship</span><h3>Changelooms Fellowship</h3><p class="prog-sub">A 12–18 month fellowship</p><p>Learning and leadership for young change-makers and early-stage social entrepreneurs, including ventures tackling the climate crisis.</p></div></li>
+        <li class="prog" id="mlmf" data-focus="Gender equality &amp; ending child marriage"><span class="prog-photo"><img src="img/girls-line.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Gender equality &amp; ending child marriage</span><span class="prog-tag">Gender equality</span><h3>My Life Mere Faisle (MLMF)</h3><p class="prog-sub">Ending early and child marriage</p><p>A psycho-social approach to early and child marriage, led by Pravah since 2015 with 5 organisations in 5 states. YES runs it in Uttar Pradesh.</p></div></li>
+        <li class="prog" id="jagrik" data-focus="Adolescent &amp; youth leadership"><span class="prog-photo"><img src="img/street-theatre.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Adolescent &amp; youth leadership</span><span class="prog-tag">Active citizenship</span><h3>Be a Jagrik</h3><p class="prog-sub">Active citizenship for young people</p><p>Builds youth leadership and a network of allies, helping young people see how their own wellbeing connects to their community.</p></div></li>
+        <li class="prog" id="self-esteem" data-focus="Inclusive education &amp; child rights"><span class="prog-photo"><img src="img/schoolgirls.webp" alt="" loading="lazy" width="600" height="450"></span><div class="prog-body"><span class="prog-focus">Area of focus: Inclusive education &amp; child rights</span><span class="prog-tag">Life skills</span><h3>Self Esteem</h3><p class="prog-sub">Life skills across Uttar Pradesh</p><p>Strengthens self-esteem and life-skills education across 75 districts of Uttar Pradesh.</p></div></li>
       </ul>
     </div>
   </section>
@@ -150,6 +150,7 @@
   <p class="wordmark" aria-hidden="true">Yeh Ek Soch</p>
   <div class="wrap footer-bottom">
     <p>© Yeh Ek Soch Foundation · Lucknow, Uttar Pradesh</p>
+    <a href="#" data-admin-link hidden>Admin login</a>
     <a href="#main">Back to top ↑</a>
   </div>
 </footer>
@@ -213,5 +214,6 @@
 </script>
 <script src="content.js" defer></script>
 <script src="form.js" defer></script>
+<script src="nav.js" defer></script>
 </body>
 </html>
