@@ -22,7 +22,8 @@
   /* Built-in stories (used until the Sheet tab exists, or if it can't load). */
   var BUILT_IN = [
     {
-      id: "azka", name: "Azka", tag: "Sandila · YES fellow",
+      id: "azka", name: "Azka", tag: "Sandila · YES fellow", theme: "Gender equality",
+      title: "Azka’s journey: from hesitant participant to empowered fellow",
       short: "Azka grew up in a traditional family where girls rarely spoke in public. Today she is a YES fellow, leading sessions with other young women in her town.",
       full: "Azka grew up in a traditional family in Sandila, Uttar Pradesh, where girls were rarely encouraged to speak in public. When she joined the programme in 2021, at the height of the pandemic, she mostly listened.\n" +
         "Slowly, the sessions became a place where she could share her thoughts without being judged. She was drawn to questions of gender discrimination and menstrual health, topics that were seldom discussed at home.\n" +
@@ -32,7 +33,8 @@
       alt: "A facilitator smiling as students work at their desks in a classroom", pos: "50% 38%"
     },
     {
-      id: "radha", name: "Radha", tag: "Inclusive education",
+      id: "radha", name: "Radha", tag: "Inclusive education", theme: "Disability inclusion",
+      title: "Radha’s journey to independence and learning",
       short: "With physiotherapy support, Radha now attends school every day.",
       full: "Radha is a child with severe locomotor difficulties. For a long time, getting to school and staying there through the day felt out of reach.\n" +
         "Today she attends school with physiotherapy support. Her teachers use methods that suit how she learns best: breaking tasks into small steps, learning with and from classmates, and lessons that use sight, sound and touch.\n" +
@@ -42,7 +44,8 @@
       alt: "A child pointing at Hindi picture cards beside a stacking-ring toy", pos: "62% 50%"
     },
     {
-      id: "rahul", name: "Rahul", tag: "Disability inclusion",
+      id: "rahul", name: "Rahul", tag: "Disability inclusion", theme: "Disability inclusion",
+      title: "Rahul’s triumph: overcoming challenges with hope and support",
       short: "A young person with cerebral palsy, and a family that found support.",
       full: "Rahul has cerebral palsy, which affects his movement and his speech and, for a long time, kept him from attending school.\n" +
         "Through the SAFAL programme, his needs were identified and he was connected with physiotherapist Antima Yadav, who runs regular sessions with him to build strength in his upper body and limbs.\n" +
@@ -100,6 +103,8 @@
   function fieldFor(h) {
     h = h.toLowerCase();
     if (/^id\b/.test(h)) return "id";
+    if (/^title/.test(h)) return "title";
+    if (/^theme/.test(h)) return "theme";
     if (/photo desc|alt text/.test(h)) return "alt";
     if (/photo|image|picture/.test(h)) return "photo";
     if (/^show/.test(h)) return "show";
@@ -156,7 +161,8 @@
       ph.appendChild(img);
     }
     a.appendChild(ph);
-    if (s.tag) a.appendChild(el("span", "sc-tag", s.tag));
+    var label = s.theme || s.tag;
+    if (label) a.appendChild(el("span", "sc-tag", label));
     a.appendChild(el("strong", "sc-name", s.name));
     if (s.short) a.appendChild(el("span", "sc-line", s.short));
     var more = el("span", "sc-more", "Read full story ");
@@ -197,6 +203,32 @@
     return update;
   }
 
+  /* ---------- all-stories page: grid with theme filter ---------- */
+  function renderGrid(grid, list) {
+    grid.textContent = "";
+    list.forEach(function (s) {
+      var li = card(s);
+      li.setAttribute("data-theme", s.theme || s.tag || "");
+      grid.appendChild(li);
+    });
+    var chips = document.querySelector("[data-theme-chips]");
+    var themes = [];
+    list.forEach(function (s) { var t = s.theme || s.tag; if (t && themes.indexOf(t) === -1) themes.push(t); });
+    if (!chips || themes.length < 2) return;
+    chips.textContent = "";
+    ["All"].concat(themes).forEach(function (t, i) {
+      var b = el("button", "chip", t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+        Array.prototype.forEach.call(grid.children, function (li) { li.hidden = i !== 0 && li.getAttribute("data-theme") !== t; });
+      });
+      chips.appendChild(b);
+    });
+    chips.hidden = false;
+  }
+
   /* ---------- story page ---------- */
   function renderStory(page, list) {
     var id = slug(new URLSearchParams(location.search).get("id"));
@@ -214,12 +246,12 @@
       return "";
     }
 
-    document.title = s.name + " · Stories of change | Yeh Ek Soch Foundation";
+    document.title = (s.title || s.name) + " · Stories of change | Yeh Ek Soch Foundation";
     var meta = document.querySelector('meta[name="description"]');
     if (meta && s.short) meta.setAttribute("content", s.short);
 
-    $("#sp-tag").textContent = s.tag || "Stories of change";
-    name.textContent = s.name + "’s story";
+    $("#sp-tag").textContent = s.theme || s.tag || "Stories of change";
+    name.textContent = s.title || (s.name + "’s story");
     $("#sp-line").textContent = s.short || "";
     var place = $("#sp-place");
     place.textContent = s.place || ""; place.hidden = !s.place;
@@ -249,12 +281,14 @@
   /* ---------- start ---------- */
   var row = document.querySelector("[data-stories-row]");
   var page = document.querySelector("[data-story-page]");
-  if (!row && !page) return;
+  var grid = document.querySelector("[data-stories-grid]");
+  if (!row && !page && !grid) return;
   var update = row ? setupScroll(row) : null;
 
   load().then(function (list) {
     var data = list || BUILT_IN;
     var current = page ? renderStory(page, data) : "";
+    if (grid) renderGrid(grid, data);
     if (row && fillRow(row, data, current) && update) update();
     if (row && page) row.closest("section").hidden = row.children.length === 0;
   });

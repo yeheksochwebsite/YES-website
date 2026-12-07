@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><base target="_top"><meta charset="utf-8">
+<style>
+:root{--paper:#F7EEDC;--card:#FFFAF0;--ink:#1C2620;--soft:#4A5148;--hunter:#355E3B;--mari:#F2A03D;--red:#B23A1F;--sage:#E2EAD9}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--hunter);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem}header small{opacity:.8}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:18px}
+h2{margin:0 0 12px;font-size:1.1rem}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:8px;padding:10px;border:1.5px solid #d9c9a8;border-radius:12px;background:#fff}
+.item.hidden{opacity:.55}.item b{flex:1;min-width:0}.item small{display:block;color:var(--soft);font-weight:400}
+button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid var(--ink);background:#fff;padding:6px 12px}
+.primary{background:var(--hunter);color:#fff;border-color:var(--hunter);font-weight:700;padding:10px 20px}
+.mini{padding:3px 9px;font-size:.85rem}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}label span{font-weight:400;color:var(--soft)}
+input,textarea,select{width:100%;font:inherit;padding:9px 11px;border:1.5px solid #b9ab8c;border-radius:10px;background:#fff}
+textarea{min-height:220px;resize:vertical}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{width:140px;aspect-ratio:1;object-fit:cover;border-radius:40% 60% 55% 45%;border:2px solid var(--ink);margin-top:8px;display:none}
+.msg{margin:12px 0 0;font-weight:700}.err{color:var(--red)}.ok{color:var(--hunter)}
+.deny{max-width:520px;margin:80px auto;text-align:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+</style></head><body>
+<? if (!allowed) { ?>
+  <div class="deny panel"><h2>Admins only</h2><p>You are signed in as <b><?= email || 'an unknown account' ?></b>, which is not on the admin list.</p><p>Ask the website owner to add your Gmail address.</p></div>
+<? } else { ?>
+<header><h1>YES Stories Dashboard</h1><small>Signed in as <?= email ?></small></header>
+<main>
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Stories</h2><button class="primary" onclick="edit()">+ New story</button></div>
+    <p style="margin:0 0 12px;color:var(--soft);font-size:.9rem">Order here = order on the website. Hidden stories are kept but not shown.</p>
+    <ul class="list" id="list"><li>Loading…</li></ul>
+  </section>
+  <section class="panel">
+    <h2 id="formTitle">New story</h2>
+    <form id="f" onsubmit="save(event)">
+      <input type="hidden" name="row">
+      <label>Title <span>(headline on the story page)</span></label><input name="title" maxlength="160" placeholder="Azka’s journey: from hesitant participant to empowered fellow">
+      <div class="row2">
+        <div><label>Person’s name *</label><input name="name" required maxlength="80"></div>
+        <div><label>Theme</label><input name="theme" list="themes" maxlength="60" placeholder="e.g. Gender equality"><datalist id="themes"></datalist></div>
+      </div>
+      <div class="row2">
+        <div><label>Small label <span>(place · programme)</span></label><input name="tag" maxlength="80" placeholder="Sandila · YES fellow"></div>
+        <div><label>Place &amp; year</label><input name="place" maxlength="80" placeholder="Lucknow, 2025"></div>
+      </div>
+      <label>Short line <span>(shown on the card, 1–2 sentences)</span></label><textarea name="short" maxlength="300" style="min-height:70px"></textarea>
+      <label>Full story * <span>(press Enter twice for a new paragraph)</span></label><textarea name="full" required></textarea>
+      <label>Highlight quote <span>(optional)</span></label><input name="quote" maxlength="240">
+      <label>Photo <span>(JPG or PNG — it is resized automatically)</span></label><input type="file" id="photo" accept="image/*" onchange="pick(this)">
+      <img id="prev" class="preview" alt="">
+      <label>Photo description <span>(for people using screen readers)</span></label><input name="alt" maxlength="200" placeholder="A girl smiling in a classroom">
+      <div class="row2">
+        <div><label>Link word (ID) <span>(auto from name)</span></label><input name="id" maxlength="60" pattern="[a-z0-9-]*" placeholder="azka"></div>
+        <div><label>Show on website?</label><select name="show"><option>Yes</option><option>No</option></select></div>
+      </div>
+      <input type="hidden" name="photo">
+      <div class="actions"><button class="primary" id="saveBtn">Publish</button><button type="button" onclick="edit()">Clear</button></div>
+      <p class="msg" id="msg" role="status"></p>
+      <p style="color:var(--soft);font-size:.85rem">Text changes show on the website within about a minute. A new photo takes 1–2 minutes (the site republishes).</p>
+    </form>
+  </section>
+</main>
+<script>
+var stories=[],photoData=null,F=document.getElementById('f');
+function $(id){return document.getElementById(id)}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML}
+function msg(t,ok){$('msg').textContent=t;$('msg').className='msg '+(ok?'ok':'err')}
+function load(){google.script.run.withSuccessHandler(function(l){stories=l;draw()}).withFailureHandler(function(e){$('list').innerHTML='<li class="err">'+esc(e.message)+'</li>'}).listStories()}
+function draw(){
+  var themes={};stories.forEach(function(s){if(s.theme)themes[s.theme]=1});
+  $('themes').innerHTML=Object.keys(themes).map(function(t){return '<option value="'+esc(t)+'">'}).join('');
+  $('list').innerHTML=stories.length?stories.map(function(s,i){var shown=!/^no/i.test(s.show);
+    return '<li class="item'+(shown?'':' hidden')+'"><b>'+esc(s.title||s.name)+'<small>'+esc([s.name,s.theme,shown?'':'Hidden'].filter(Boolean).join(' · '))+'</small></b>'+
+    '<button class="mini" onclick="move('+s.row+',-1)" '+(i?'':'disabled')+' aria-label="Move up">↑</button>'+
+    '<button class="mini" onclick="move('+s.row+',1)" '+(i<stories.length-1?'':'disabled')+' aria-label="Move down">↓</button>'+
+    '<button class="mini" onclick="toggle('+s.row+','+(!shown)+')">'+(shown?'Hide':'Show')+'</button>'+
+    '<button class="mini" onclick="edit('+i+')">Edit</button></li>'}).join(''):'<li>No stories yet.</li>';
+}
+function edit(i){F.reset();photoData=null;$('prev').style.display='none';msg('',1);
+  var s=i==null?null:stories[i];$('formTitle').textContent=s?'Edit: '+(s.title||s.name):'New story';
+  if(s)['row','title','name','theme','tag','place','short','full','quote','alt','id','show','photo'].forEach(function(k){if(F[k])F[k].value=s[k]||(k==='show'?'Yes':'')});
+  else F.row.value='';
+  if(s&&s.photo){$('prev').src=/^https:/.test(s.photo)?s.photo:'';$('prev').style.display=$('prev').src?'block':'none'}
+  F.name.focus();
+}
+function pick(inp){var f=inp.files[0];if(!f)return;
+  var img=new Image();img.onload=function(){var max=1400,w=img.width,h=img.height,k=Math.min(1,max/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    photoData=c.toDataURL('image/webp',0.8);if(photoData.indexOf('data:image/webp')!==0)photoData=c.toDataURL('image/jpeg',0.82);
+    $('prev').src=photoData;$('prev').style.display='block';URL.revokeObjectURL(img.src)};
+  img.onerror=function(){msg('That file is not an image we can read.')};img.src=URL.createObjectURL(f)}
+function save(e){e.preventDefault();var s={};Array.prototype.forEach.call(F.elements,function(el){if(el.name)s[el.name]=el.value});
+  $('saveBtn').disabled=true;msg(photoData?'Uploading photo and saving…':'Saving…',1);
+  google.script.run.withSuccessHandler(function(r){$('saveBtn').disabled=false;msg('Published! Story link: story.html?id='+r.id,1);F.row.value=r.row;F.id.value=r.id;photoData=null;load()})
+   .withFailureHandler(function(err){$('saveBtn').disabled=false;msg(err.message)}).saveStory(s,photoData?{data:photoData}:null)}
+function toggle(row,show){google.script.run.withSuccessHandler(load).withFailureHandler(function(e){alert(e.message)}).setShown(row,show)}
+function move(row,d){google.script.run.withSuccessHandler(load).moveStory(row,d)}
+load();
+</script>
+<? } ?>
+</body></html>
