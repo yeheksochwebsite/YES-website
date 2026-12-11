@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Yeh Ek Soch Foundation</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7EEDC;color:#1C2620;font:17px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
+.box{max-width:440px;text-align:center;background:#FFFAF0;border:2px solid #1C2620;border-radius:24px;padding:32px 28px;box-shadow:6px 6px 0 #1C2620}
+h1{font-size:1.4rem;margin:0 0 8px}a{color:#355E3B;font-weight:700}
+.btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:999px;background:#355E3B;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>YES Stories Dashboard</h1>
+  <p id="msg">Opening the admin dashboard…</p>
+  <p><a href="index.html">Back to the website</a></p>
+</div>
+<script src="content.js"></script>
+<script>
+Promise.resolve(window.YES_SHEET_READY).then(function () {
+  var url = ((window.YES_SHEET || {}).admin_dashboard_url || "").trim();
+  var msg = document.getElementById("msg");
+  if (/^https:\/\/script\.google\.com\//.test(url)) {
+    msg.innerHTML = 'Taking you to the dashboard. <br><a class="btn" href="' + url.replace(/"/g, "&quot;") + '">Open dashboard</a>';
+    location.replace(url);
+  } else {
+    msg.textContent = "The dashboard link isn't set yet. Add it in the Google Sheet (Website text tab, key: admin_dashboard_url).";
+  }
+});
+</script>
+</body>
+</html>
